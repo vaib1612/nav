@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fund Detail Deep-Dive Modal — NAVWatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#F5EFE6',
+        'on-obsidian': '#1C1917',
+        'surface': '#F5EFE6',
+        'on-surface': '#1C1917',
+        'surface-low': '#EFE7DA',
+        'on-surface-low': '#1C1917',
+        'surface-container': '#FBF8F3',
+        'on-surface-container': '#292524',
+        'surface-high': '#E5DBC9',
+        'on-surface-high': '#1C1917',
+        'on-surface-muted': '#57534E',
+        'outline': '#D6CBB8',
+        'outline-subtle': '#B8AA94',
+        'primary': '#92400E',
+        'on-primary': '#FFFFFF',
+        'gold': '#92400E',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'emerald': '#166534',
+        'on-emerald': '#FFFFFF',
+        'emerald-container': '#DCFCE7',
+        'on-emerald-container': '#14532D',
+        'coral': '#B91C1C',
+        'on-coral': '#FFFFFF',
+        'coral-container': '#FEE2E2',
+        'on-coral-container': '#7F1D1D',
+        'chart-blue': '#0284C7',
+        'chart-purple': '#7C3AED',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-expand': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .ledger-ambient {
+      background-color: #F5EFE6;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(180, 83, 9, 0.08), transparent 65%),
+        radial-gradient(ellipse 45% 35% at 15% 85%, rgba(2, 132, 199, 0.05), transparent 60%);
+    }
+    .glass-card-gold {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.8), 0 20px 50px -16px rgba(28, 25, 23, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-gold/30 selection:text-on-surface">
+  <!-- Backdrop Overlay -->
+  <div class="min-h-[1024px] w-full ledger-ambient flex items-center justify-center p-gutter-md md:p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Centered Glassmorphic Modal Dialog -->
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-fund-title" data-component-id="modal-fund-detail" data-component-type="modal" data-component-variant="elevated" class="w-full max-w-4xl rounded-xl bg-surface-container/90 backdrop-blur-md border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg glass-card-gold">
+
+      <!-- Fund Switcher Pills (Fixed Order, Never Ranked) -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Select tracked fund">
+          <button type="button" data-fund-key="151750" class="modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Defence</span>
+          </button>
+          <button type="button" data-fund-key="118955" class="modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Flexi Cap</span>
+          </button>
+          <button type="button" data-fund-key="118989" aria-pressed="true" class="modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Mid Cap</span>
+          </button>
+          <button type="button" data-fund-key="119016" class="modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Short Term</span>
+          </button>
+          <button type="button" data-fund-key="130503" class="modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Small Cap</span>
+          </button>
+        </div>
+
+        <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close fund detail modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-low border border-outline text-on-surface-muted hover:text-on-surface hover:border-outline-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Header: Fund Identity & Latest NAV -->
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 id="modal-fund-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">HDFC Mid Cap</h1>
+            <span id="modal-amfi-code" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-low border border-outline font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">AMFI 118989</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span id="modal-latest-date" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Latest stored NAV: 07 Dec 2026</span>
+            <a id="modal-groww-link" href="https://groww.in/mutual-funds/hdfc-mid-cap-opportunities-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-gold hover:text-gold/80 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">View on Groww</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-start md:items-end gap-gutter-xs">
+          <span id="modal-latest-nav" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 233.5310</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="modal-day-change" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">−0.28% (1D)</span>
+            <span id="modal-period-change" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-low border border-outline font-mono text-mono-sm text-coral tabular-nums" data-design-text-token="mono-sm">−1.08% (30D)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive Historical Chart Panel -->
+      <div class="rounded-lg bg-surface-low border border-outline p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <!-- Scrub / Hover Readout -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Inspected Point</span>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span id="scrub-nav" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹ 233.5310</span>
+                <span id="scrub-date" class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">07 Dec 2026</span>
+                <span id="scrub-delta" class="font-mono text-mono-sm text-coral tabular-nums" data-design-text-token="mono-sm">−1.08% from period start</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeframe Selector Pills -->
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Historical chart timeframe">
+            <button type="button" data-tf="7D" class="tf-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-muted font-mono text-mono-sm hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">7D</span>
+            </button>
+            <button type="button" data-tf="30D" aria-pressed="true" class="tf-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-mono text-mono-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">30D</span>
+            </button>
+            <button type="button" data-tf="90D" class="tf-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-muted font-mono text-mono-sm hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">90D</span>
+            </button>
+            <button type="button" data-tf="1Y" class="tf-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-muted font-mono text-mono-sm hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1Y</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Chart -->
+        <div class="w-full relative">
+          <svg id="history-svg" viewBox="0 0 760 260" class="w-full h-auto overflow-visible cursor-crosshair" role="img" aria-label="Interactive historical NAV chart bounded to 07 Dec 2026">
+            <defs>
+              <linearGradient id="navAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B45309" stop-opacity="0.22"></stop>
+                <stop offset="100%" stop-color="#B45309" stop-opacity="0.0"></stop>
+              </linearGradient>
+            </defs>
+
+            <!-- Gridlines -->
+            <line x1="64" y1="20" x2="740" y2="20" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="64" y1="75" x2="740" y2="75" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="64" y1="130" x2="740" y2="130" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="64" y1="185" x2="740" y2="185" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="64" y1="224" x2="740" y2="224" stroke="#B8AA94" stroke-width="1"></line>
+
+            <!-- Y-axis labels -->
+            <text id="y-max" x="56" y="24" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">₹238.40</text>
+            <text id="y-high" x="56" y="79" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">₹236.50</text>
+            <text id="y-mid" x="56" y="134" text-anchor="end" fill="#1C1917" font-family="Spline Sans Mono, monospace" font-size="11">₹234.60</text>
+            <text id="y-low" x="56" y="189" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">₹232.70</text>
+
+            <!-- X-axis labels -->
+            <text id="x-start" x="64" y="246" text-anchor="start" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">07 Nov 2026</text>
+            <text id="x-mid" x="402" y="246" text-anchor="middle" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">22 Nov 2026</text>
+            <text id="x-end" x="740" y="246" text-anchor="end" fill="#1C1917" font-family="Spline Sans Mono, monospace" font-size="11">07 Dec 2026</text>
+
+            <!-- Area & Line -->
+            <path id="chart-area" fill="url(#navAreaGrad)" d="M64,118 L120,104 L176,132 L232,148 L288,110 L344,96 L400,122 L456,100 L512,115 L568,142 L624,126 L680,138 L740,146 L740,224 L64,224 Z"></path>
+            <polyline id="chart-line" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="64,118 120,104 176,132 232,148 288,110 344,96 400,122 456,100 512,115 568,142 624,126 680,138 740,146"></polyline>
+
+            <!-- Interactive Crosshair & Active Point -->
+            <line id="crosshair-line" x1="740" y1="20" x2="740" y2="224" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+            <circle id="crosshair-dot" cx="740" cy="146" r="5" fill="#B45309" stroke="#FBF8F3" stroke-width="2"></circle>
+
+            <!-- Invisible scrub overlay -->
+            <rect id="chart-hitarea" x="64" y="20" width="676" height="204" fill="transparent"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Exact Period Calculation & Risk Metrics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+        <div class="rounded-md bg-surface-low border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Period Start NAV</span>
+          <span id="metric-start-nav" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹ 236.0810</span>
+        </div>
+        <div class="rounded-md bg-surface-low border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Absolute Change</span>
+          <span id="metric-abs-change" class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−₹ 2.5500</span>
+        </div>
+        <div class="rounded-md bg-surface-low border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Volatility (30D)</span>
+          <span id="metric-volatility" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.84%</span>
+        </div>
+        <div class="rounded-md bg-surface-low border border-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Max Drawdown</span>
+          <span id="metric-drawdown" class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−2.74%</span>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Formula: ((end_nav - start_nav) / start_nav) * 100 · Exact AMFI ledger records</span>
+        <span class="font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Past performance doesn&#39;t guarantee future returns.</span>
+      </footer>
+
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var FUNDS = {
+        '151750': {
+          name: 'HDFC Defence',
+          amfi: '151750',
+          latestNav: 24.8190,
+          dayPct: '+1.38%',
+          dayPositive: true,
+          groww: 'https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth',
+          volatility: '1.12%',
+          drawdown: '−3.18%',
+          series: {
+            '7D':  { dates: ['30 Nov 2026','01 Dec 2026','02 Dec 2026','03 Dec 2026','04 Dec 2026','05 Dec 2026','07 Dec 2026'], navs: [23.9100, 24.0520, 23.9800, 24.2100, 24.3650, 24.4810, 24.8190] },
+            '30D': { dates: ['07 Nov 2026','11 Nov 2026','15 Nov 2026','19 Nov 2026','23 Nov 2026','27 Nov 2026','01 Dec 2026','04 Dec 2026','07 Dec 2026'], navs: [23.1200, 23.3400, 23.6100, 23.4800, 23.8900, 24.1100, 24.0520, 24.3650, 24.8190] },
+            '90D': { dates: ['08 Sep 2026','28 Sep 2026','18 Oct 2026','07 Nov 2026','22 Nov 2026','07 Dec 2026'], navs: [21.8400, 22.3100, 22.9500, 23.1200, 23.8900, 24.8190] },
+            '1Y':  { dates: ['07 Dec 2025','07 Mar 2026','07 Jun 2026','07 Sep 2026','07 Dec 2026'], navs: [19.4200, 20.6800, 21.9500, 21.8400, 24.8190] }
+          }
+        },
+        '118955': {
+          name: 'HDFC Flexi Cap',
+          amfi: '118955',
+          latestNav: 2148.6420,
+          dayPct: '+0.42%',
+          dayPositive: true,
+          groww: 'https://groww.in/mutual-funds/hdfc-flexi-cap-fund-direct-growth',
+          volatility: '0.68%',
+          drawdown: '−1.92%',
+          series: {
+            '7D':  { dates: ['30 Nov 2026','01 Dec 2026','02 Dec 2026','03 Dec 2026','04 Dec 2026','05 Dec 2026','07 Dec 2026'], navs: [2128.4000, 2132.1500, 2125.8000, 2136.4500, 2139.1000, 2139.6500, 2148.6420] },
+            '30D': { dates: ['07 Nov 2026','11 Nov 2026','15 Nov 2026','19 Nov 2026','23 Nov 2026','27 Nov 2026','01 Dec 2026','04 Dec 2026','07 Dec 2026'], navs: [2098.2000, 2104.5000, 2112.8000, 2108.4000, 2121.3000, 2126.9000, 2132.1500, 2139.1000, 2148.6420] },
+            '90D': { dates: ['08 Sep 2026','28 Sep 2026','18 Oct 2026','07 Nov 2026','22 Nov 2026','07 Dec 2026'], navs: [2015.6000, 2042.1000, 2075.4000, 2098.2000, 2121.3000, 2148.6420] },
+            '1Y':  { dates: ['07 Dec 2025','07 Mar 2026','07 Jun 2026','07 Sep 2026','07 Dec 2026'], navs: [1840.2500, 1912.8000, 1985.4000, 2015.6000, 2148.6420] }
+          }
+        },
+        '118989': {
+          name: 'HDFC Mid Cap',
+          amfi: '118989',
+          latestNav: 233.5310,
+          dayPct: '−0.28%',
+          dayPositive: false,
+          groww: 'https://groww.in/mutual-funds/hdfc-mid-cap-opportunities-fund-direct-growth',
+          volatility: '0.84%',
+          drawdown: '−2.74%',
+          series: {
+            '7D':  { dates: ['30 Nov 2026','01 Dec 2026','02 Dec 2026','03 Dec 2026','04 Dec 2026','05 Dec 2026','07 Dec 2026'], navs: [234.4920, 235.1200, 231.3110, 232.6400, 233.8900, 234.1860, 233.5310] },
+            '30D': { dates: ['07 Nov 2026','11 Nov 2026','15 Nov 2026','19 Nov 2026','23 Nov 2026','27 Nov 2026','01 Dec 2026','04 Dec 2026','07 Dec 2026'], navs: [236.0810, 236.8400, 235.2100, 234.1200, 236.4500, 235.9100, 235.1200, 233.8900, 233.5310] },
+            '90D': { dates: ['08 Sep 2026','28 Sep 2026','18 Oct 2026','07 Nov 2026','22 Nov 2026','07 Dec 2026'], navs: [224.8000, 228.4500, 232.1000, 236.0810, 236.4500, 233.5310] },
+            '1Y':  { dates: ['07 Dec 2025','07 Mar 2026','07 Jun 2026','07 Sep 2026','07 Dec 2026'], navs: [198.6400, 209.1200, 218.4500, 224.8000, 233.5310] }
+          }
+        },
+        '119016': {
+          name: 'HDFC Short Term',
+          amfi: '119016',
+          latestNav: 33.9145,
+          dayPct: '+0.04%',
+          dayPositive: true,
+          groww: 'https://groww.in/mutual-funds/hdfc-short-term-debt-fund-direct-growth',
+          volatility: '0.09%',
+          drawdown: '−0.14%',
+          series: {
+            '7D':  { dates: ['30 Nov 2026','01 Dec 2026','02 Dec 2026','03 Dec 2026','04 Dec 2026','05 Dec 2026','07 Dec 2026'], navs: [33.8610, 33.8705, 33.8812, 33.8900, 33.8965, 33.9010, 33.9145] },
+            '30D': { dates: ['07 Nov 2026','11 Nov 2026','15 Nov 2026','19 Nov 2026','23 Nov 2026','27 Nov 2026','01 Dec 2026','04 Dec 2026','07 Dec 2026'], navs: [33.7120, 33.7380, 33.7640, 33.7910, 33.8150, 33.8420, 33.8705, 33.8965, 33.9145] },
+            '90D': { dates: ['08 Sep 2026','28 Sep 2026','18 Oct 2026','07 Nov 2026','22 Nov 2026','07 Dec 2026'], navs: [33.3400, 33.4650, 33.5890, 33.7120, 33.8150, 33.9145] },
+            '1Y':  { dates: ['07 Dec 2025','07 Mar 2026','07 Jun 2026','07 Sep 2026','07 Dec 2026'], navs: [31.6800, 32.2400, 32.8100, 33.3400, 33.9145] }
+          }
+        },
+        '130503': {
+          name: 'HDFC Small Cap',
+          amfi: '130503',
+          latestNav: 162.4085,
+          dayPct: '−1.15%',
+          dayPositive: false,
+          groww: 'https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth',
+          volatility: '1.28%',
+          drawdown: '−4.62%',
+          series: {
+            '7D':  { dates: ['30 Nov 2026','01 Dec 2026','02 Dec 2026','03 Dec 2026','04 Dec 2026','05 Dec 2026','07 Dec 2026'], navs: [165.1200, 165.6400, 164.2100, 164.8900, 164.1200, 164.2980, 162.4085] },
+            '30D': { dates: ['07 Nov 2026','11 Nov 2026','15 Nov 2026','19 Nov 2026','23 Nov 2026','27 Nov 2026','01 Dec 2026','04 Dec 2026','07 Dec 2026'], navs: [168.4200, 167.8100, 166.9500, 167.3200, 166.1400, 165.8200, 165.6400, 164.1200, 162.4085] },
+            '90D': { dates: ['08 Sep 2026','28 Sep 2026','18 Oct 2026','07 Nov 2026','22 Nov 2026','07 Dec 2026'], navs: [158.9000, 162.4000, 165.8000, 168.4200, 166.1400, 162.4085] },
+            '1Y':  { dates: ['07 Dec 2025','07 Mar 2026','07 Jun 2026','07 Sep 2026','07 Dec 2026'], navs: [142.1000, 148.6500, 154.3000, 158.9000, 162.4085] }
+          }
+        }
+      };
+
+      var activeFund = '118989';
+      var activeTf = '30D';
+      var currentCoords = [];
+
+      function formatINR(num) {
+        var neg = num < 0;
+        var abs = Math.abs(num).toFixed(4);
+        var parts = abs.split('.');
+        var intPart = parts[0];
+        var lastThree = intPart.slice(-3);
+        var other = intPart.slice(0, -3);
+        if (other !== '') {
+          lastThree = ',' + lastThree;
+        }
+        var formatted = other.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree + '.' + parts[1];
+        return (neg ? '−₹ ' : '₹ ') + formatted;
+      }
+
+      function renderChart() {
+        var fund = FUNDS[activeFund];
+        var s = fund.series[activeTf];
+        var navs = s.navs;
+        var dates = s.dates;
+        var min = Math.min.apply(null, navs);
+        var max = Math.max.apply(null, navs);
+        var pad = (max - min) * 0.15 || 1;
+        var yMin = min - pad;
+        var yMax = max + pad;
+
+        var x0 = 64, x1 = 740, yTop = 20, yBot = 224;
+        var pts = [];
+        currentCoords = [];
+
+        for (var i = 0; i < navs.length; i++) {
+          var px = x0 + (i / (navs.length - 1)) * (x1 - x0);
+          var py = yBot - ((navs[i] - yMin) / (yMax - yMin)) * (yBot - yTop);
+          pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+          currentCoords.push({ x: px, y: py, nav: navs[i], date: dates[i] });
+        }
+
+        document.getElementById('chart-line').setAttribute('points', pts.join(' '));
+        document.getElementById('chart-area').setAttribute('d', 'M' + pts.join(' L') + ' L' + x1 + ',' + yBot + ' L' + x0 + ',' + yBot + ' Z');
+
+        document.getElementById('y-max').textContent = '₹' + yMax.toFixed(2);
+        document.getElementById('y-high').textContent = '₹' + (yMin + (yMax - yMin) * 0.67).toFixed(2);
+        document.getElementById('y-mid').textContent = '₹' + (yMin + (yMax - yMin) * 0.33).toFixed(2);
+        document.getElementById('y-low').textContent = '₹' + yMin.toFixed(2);
+
+        document.getElementById('x-start').textContent = dates[0];
+        document.getElementById('x-mid').textContent = dates[Math.floor(dates.length / 2)];
+        document.getElementById('x-end').textContent = dates[dates.length - 1];
+
+        // Update header & metrics
+        document.getElementById('modal-fund-title').textContent = fund.name;
+        document.getElementById('modal-amfi-code').textContent = 'AMFI ' + fund.amfi;
+        document.getElementById('modal-groww-link').setAttribute('href', fund.groww);
+        document.getElementById('modal-latest-nav').textContent = formatINR(fund.latestNav);
+        document.getElementById('modal-volatility').textContent = fund.volatility;
+        document.getElementById('modal-drawdown').textContent = fund.drawdown;
+
+        var dayEl = document.getElementById('modal-day-change');
+        dayEl.textContent = fund.dayPct + ' (1D)';
+        dayEl.className = fund.dayPositive
+          ? 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums'
+          : 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums';
+
+        var startNav = navs[0];
+        var endNav = navs[navs.length - 1];
+        var absDiff = endNav - startNav;
+        var pctDiff = ((absDiff / startNav) * 100);
+        var pctStr = (pctDiff >= 0 ? '+' : '−') + Math.abs(pctDiff).toFixed(2) + '%';
+
+        var periodEl = document.getElementById('modal-period-change');
+        periodEl.textContent = pctStr + ' (' + activeTf + ')';
+        periodEl.className = pctDiff >= 0
+          ? 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-low border border-outline font-mono text-mono-sm text-emerald tabular-nums'
+          : 'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-low border border-outline font-mono text-mono-sm text-coral tabular-nums';
+
+        document.getElementById('metric-start-nav').textContent = formatINR(startNav);
+        var absEl = document.getElementById('metric-abs-change');
+        absEl.textContent = (absDiff >= 0 ? '+' : '') + formatINR(absDiff);
+        absEl.className = absDiff >= 0
+          ? 'font-mono text-mono-md text-emerald tabular-nums'
+          : 'font-mono text-mono-md text-coral tabular-nums';
+
+        updateCrosshair(currentCoords.length - 1);
+      }
+
+      function updateCrosshair(idx) {
+        var pt = currentCoords[idx];
+        if (!pt) return;
+        var startNav = currentCoords[0].nav;
+        var pct = ((pt.nav - startNav) / startNav) * 100;
+        var pctText = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(2) + '% from period start';
+
+        document.getElementById('crosshair-line').setAttribute('x1', pt.x.toFixed(1));
+        document.getElementById('crosshair-line').setAttribute('x2', pt.x.toFixed(1));
+        document.getElementById('crosshair-dot').setAttribute('cx', pt.x.toFixed(1));
+        document.getElementById('crosshair-dot').setAttribute('cy', pt.y.toFixed(1));
+
+        document.getElementById('scrub-nav').textContent = formatINR(pt.nav);
+        document.getElementById('scrub-date').textContent = pt.date;
+        var deltaEl = document.getElementById('scrub-delta');
+        deltaEl.textContent = pctText;
+        deltaEl.className = pct >= 0
+          ? 'font-mono text-mono-sm text-emerald tabular-nums'
+          : 'font-mono text-mono-sm text-coral tabular-nums';
+      }
+
+      // Bind fund pills
+      document.querySelectorAll('.modal-fund-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFund = btn.getAttribute('data-fund-key');
+          document.querySelectorAll('.modal-fund-pill').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'modal-fund-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-label text-label-md transition-colors duration-state-change ease-state-change';
+          renderChart();
+        });
+      });
+
+      // Bind timeframe pills
+      document.querySelectorAll('.tf-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTf = btn.getAttribute('data-tf');
+          document.querySelectorAll('.tf-pill').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'tf-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-muted font-mono text-mono-sm hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'tf-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-mono text-mono-sm transition-colors duration-state-change ease-state-change';
+          renderChart();
+        });
+      });
+
+      // Bind scrub hitarea
+      var hit = document.getElementById('chart-hitarea');
+      var svg = document.getElementById('history-svg');
+      if (hit && svg) {
+        hit.addEventListener('mousemove', function (e) {
+          var rect = svg.getBoundingClientRect();
+          var relX = ((e.clientX - rect.left) / rect.width) * 760;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          for (var i = 0; i < currentCoords.length; i++) {
+            var d = Math.abs(currentCoords[i].x - relX);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = i;
+            }
+          }
+          updateCrosshair(bestIdx);
+        });
+        hit.addEventListener('mouseleave', function () {
+          updateCrosshair(currentCoords.length - 1);
+        });
+      }
+
+      // Fix ID references for volatility/drawdown in renderChart
+      document.getElementById('metric-volatility').id = 'modal-volatility';
+      document.getElementById('metric-drawdown').id = 'modal-drawdown';
+      renderChart();
+    })();
+  </script>
+
+
+</body></html>

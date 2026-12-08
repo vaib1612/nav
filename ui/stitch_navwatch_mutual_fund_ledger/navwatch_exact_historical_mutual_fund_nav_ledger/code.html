@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVWatch — Exact Historical Mutual Fund NAV Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#F5EFE6',
+        'on-obsidian': '#1C1917',
+        'surface': '#F5EFE6',
+        'on-surface': '#1C1917',
+        'surface-low': '#EFE7DA',
+        'on-surface-low': '#1C1917',
+        'surface-container': '#FBF8F3',
+        'on-surface-container': '#292524',
+        'surface-high': '#E5DBC9',
+        'on-surface-high': '#1C1917',
+        'on-surface-muted': '#57534E',
+        'outline': '#D6CBB8',
+        'outline-subtle': '#B8AA94',
+        'primary': '#92400E',
+        'on-primary': '#FFFFFF',
+        'gold': '#92400E',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'emerald': '#166534',
+        'on-emerald': '#FFFFFF',
+        'emerald-container': '#DCFCE7',
+        'on-emerald-container': '#14532D',
+        'coral': '#B91C1C',
+        'on-coral': '#FFFFFF',
+        'coral-container': '#FEE2E2',
+        'on-coral-container': '#7F1D1D',
+        'chart-blue': '#0284C7',
+        'chart-purple': '#7C3AED',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-expand': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .ledger-ambient {
+      background-color: #F5EFE6;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(180, 83, 9, 0.08), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(21, 128, 61, 0.05), transparent 60%);
+    }
+    .glass-card {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7), 0 8px 24px -10px rgba(28, 25, 23, 0.08);
+    }
+    .glass-card-gold {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 12px 30px -10px rgba(180, 83, 9, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-gold/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col ledger-ambient" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Status & Header Bar -->
+    <header class="sticky top-0 z-30 border-b border-outline bg-surface/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-gold-container border border-gold/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">candlestick_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">NAVWatch</h1>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Exact Historical Mutual Fund NAV Ledger</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Cold-start status pill -->
+          <span id="server-status-pill" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/30 text-on-gold-container">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Waking the data server</span>
+          </span>
+
+          <!-- Mandatory disclaimer badge -->
+          <span data-component-id="badge-disclaimer" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-muted">
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">info</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Past performance doesn&#39;t guarantee future returns.</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- 2. Hero Search / Q&A Box -->
+      <section aria-label="NAV Question and Answer Search" class="flex flex-col gap-gutter-lg">
+        <div class="rounded-xl bg-surface-container/80 backdrop-blur-md border border-gold/25 p-gutter-lg flex flex-col gap-gutter-md glass-card-gold">
+          <form id="qa-form" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center gap-gutter-sm">
+              <!-- Search Input -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 relative flex items-center">
+                <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Ask about a fund&#39;s past NAV change or a term</span>
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-on-surface-muted text-headline-md pointer-events-none">search</span>
+                <input id="qa-input" type="search" maxlength="300" value="How has HDFC Mid Cap changed this week?" placeholder="Ask about a fund&#39;s past NAV change or a term (e.g., How has HDFC Mid Cap changed this week?)" class="w-full rounded-md bg-surface-low border border-outline pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Primary Ask Button -->
+              <button id="ask-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-md bg-gold text-on-gold font-label text-label-lg hover:bg-gold/90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Ask</span>
+              </button>
+            </div>
+
+            <!-- Quick-select fund pills & Alert threshold selector -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Quick-select fund">
+                <span class="font-label text-label-md text-on-surface-muted mr-gutter-xs" data-design-text-token="label-md">Fund:</span>
+                <button type="button" data-fund-pill="151750" class="fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">HDFC Defence</span>
+                </button>
+                <button type="button" data-fund-pill="118955" class="fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">HDFC Flexi Cap</span>
+                </button>
+                <button type="button" data-fund-pill="118989" aria-pressed="true" class="fund-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">HDFC Mid Cap</span>
+                </button>
+                <button type="button" data-fund-pill="119016" class="fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">HDFC Short Term</span>
+                </button>
+                <button type="button" data-fund-pill="130503" class="fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">HDFC Small Cap</span>
+                </button>
+              </div>
+
+              <!-- Alert Threshold Selector (0.1% to 10%, default 1.0%) -->
+              <div class="flex items-center gap-gutter-sm">
+                <label for="threshold-select" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Alert threshold:</label>
+                <select id="threshold-select" class="rounded-full bg-surface-low border border-outline px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none">
+                  <option value="0.1">0.1%</option>
+                  <option value="0.5">0.5%</option>
+                  <option value="1.0" selected>1.0%</option>
+                  <option value="2.0">2.0%</option>
+                  <option value="3.0">3.0%</option>
+                  <option value="5.0">5.0%</option>
+                  <option value="10.0">10.0%</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. Example Question & Answer Card -->
+        <article data-component-id="card-qa-result" data-component-type="card" data-component-variant="elevated" aria-label="Verified NAV Answer" class="rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-gold uppercase tracking-wider" data-design-text-token="label-md">Ledger Response</span>
+              <h2 id="qa-question-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">How has HDFC Mid Cap changed this week?</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- date_range -->
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline font-mono text-mono-sm text-on-surface-container tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">date_range</span>
+                <span id="qa-date-range">Date range: 30 Nov 2026 - 07 Dec 2026</span>
+              </span>
+
+              <!-- source_file pill -->
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-high border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-body-md text-gold" aria-hidden="true">description</span>
+                <span id="qa-source-file">Source: mutual_fund_basics.md</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- answer -->
+          <div class="rounded-md bg-surface-low border border-outline p-gutter-md">
+            <p id="qa-answer-text" class="font-body text-body-lg text-on-surface text-pretty tabular-nums" data-design-text-token="body-lg">
+              HDFC Mid Cap: NAV went down by <span class="font-mono text-coral">−0.41%</span> (<span class="font-mono text-coral">−₹ 0.9610</span>). From <span class="font-mono text-on-surface">₹ 234.4920</span> on <span class="font-mono text-on-surface-container">30 Nov 2026</span> to <span class="font-mono text-on-surface">₹ 233.5310</span> on <span class="font-mono text-on-surface-container">07 Dec 2026</span>.
+            </p>
+          </div>
+
+          <!-- Expandable calculation drawer -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div>
+              <button id="toggle-calc-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-expanded="true" aria-controls="calculation-drawer" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-container font-label text-label-md hover:border-outline-subtle hover:bg-surface-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md text-gold" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-md">Show calculation</span>
+                <span id="calc-chevron" class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_less</span>
+              </button>
+            </div>
+
+            <div id="calculation-drawer" class="rounded-md bg-surface-low border border-outline p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Formula</span>
+                <code class="font-mono text-mono-sm text-gold bg-gold-container/60 px-gutter-sm py-gutter-xs rounded" data-design-text-token="mono-sm">((end_nav - start_nav) / start_nav) * 100</code>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">start_date</span>
+                  <span id="calc-start-date" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">30 Nov 2026</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">start_nav</span>
+                  <span id="calc-start-nav" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹ 234.4920</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">end_date</span>
+                  <span id="calc-end-date" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">07 Dec 2026</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">end_nav</span>
+                  <span id="calc-end-nav" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹ 233.5310</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">change_rs</span>
+                  <span id="calc-change-rs" class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−₹ 0.9610</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">change_pct</span>
+                  <span id="calc-change-pct" class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−0.41%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- disclaimer footer inside Q&A card -->
+          <footer class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Past performance doesn&#39;t guarantee future returns.</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 4. Five Tracked Fund Cards (Fixed Order, Never Ranked) -->
+      <section aria-label="Tracked Mutual Funds" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tracked Funds</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fixed alphabetical ledger order · Latest stored AMFI NAV</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <!-- 1. HDFC Defence (151750) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-outline-subtle transition-colors duration-state-change ease-state-change glass-card">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HDFC Defence</h3>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">151750</span>
+                <svg viewBox="0 0 64 20" class="w-14 h-5 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,17 12,15 22,13 32,14 42,9 52,6 62,3"></polyline>
+                </svg>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 24.8190</p>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+1.38%</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline">
+              <a href="https://groww.in/mutual-funds/hdfc-defence-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View on Groww</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2. HDFC Flexi Cap (118955) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-outline-subtle transition-colors duration-state-change ease-state-change glass-card">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HDFC Flexi Cap</h3>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">118955</span>
+                <svg viewBox="0 0 64 20" class="w-14 h-5 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,15 12,13 22,12 32,13 42,9 52,7 62,5"></polyline>
+                </svg>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 2,148.6420</p>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+0.42%</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline">
+              <a href="https://groww.in/mutual-funds/hdfc-flexi-cap-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View on Groww</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 3. HDFC Mid Cap (118989) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-gold/50 p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-gold transition-colors duration-state-change ease-state-change glass-card-gold">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HDFC Mid Cap</h3>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">118989</span>
+                <svg viewBox="0 0 64 20" class="w-14 h-5 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#EF4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,6 12,5 22,10 32,8 42,12 52,14 62,15"></polyline>
+                </svg>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 233.5310</p>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">−0.28%</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline">
+              <a href="https://groww.in/mutual-funds/hdfc-mid-cap-opportunities-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View on Groww</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 4. HDFC Short Term (119016) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-outline-subtle transition-colors duration-state-change ease-state-change glass-card">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HDFC Short Term</h3>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">119016</span>
+                <svg viewBox="0 0 64 20" class="w-14 h-5 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#22C55E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,15 12,13 22,12 32,11 42,9 52,8 62,6"></polyline>
+                </svg>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 33.9145</p>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+0.04%</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline">
+              <a href="https://groww.in/mutual-funds/hdfc-short-term-debt-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View on Groww</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 5. HDFC Small Cap (130503) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-outline-subtle transition-colors duration-state-change ease-state-change glass-card">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HDFC Small Cap</h3>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">130503</span>
+                <svg viewBox="0 0 64 20" class="w-14 h-5 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#EF4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,5 12,8 22,10 32,12 42,14 52,16 62,18"></polyline>
+                </svg>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹ 162.4085</p>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">−1.15%</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline">
+              <a href="https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-gold transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">View on Groww</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Analytics & Alerts Strip -->
+      <section aria-label="Analytics and Big-Move Alerts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Normalized 100-base 30-day comparison chart (7 cols) -->
+        <article data-component-id="card-comparison-chart" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">30-Day Normalized Comparison (Base 100)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">07 Nov 2026 – 07 Dec 2026 · Bounded to latest stored NAV date</p>
+            </div>
+          </header>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-container" data-design-text-token="label-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block" aria-hidden="true"></span>HDFC Mid Cap
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-container" data-design-text-token="label-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald inline-block" aria-hidden="true"></span>HDFC Defence
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-container" data-design-text-token="label-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-blue inline-block" aria-hidden="true"></span>HDFC Flexi Cap
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-container" data-design-text-token="label-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-chart-purple inline-block" aria-hidden="true"></span>HDFC Short Term
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-container" data-design-text-token="label-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-coral inline-block" aria-hidden="true"></span>HDFC Small Cap
+            </span>
+          </div>
+
+          <!-- Inline SVG Chart -->
+          <div class="w-full rounded-md bg-surface-low border border-outline p-gutter-md">
+            <svg viewBox="0 0 640 240" class="w-full h-auto overflow-visible" role="img" aria-label="Normalized 100-base 30-day NAV comparison chart ending 07 Dec 2026">
+              <!-- Horizontal gridlines -->
+              <line x1="44" y1="20" x2="620" y2="20" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="44" y1="70" x2="620" y2="70" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="44" y1="120" x2="620" y2="120" stroke="#B8AA94" stroke-width="1"></line>
+              <line x1="44" y1="170" x2="620" y2="170" stroke="#D6CBB8" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="44" y1="210" x2="620" y2="210" stroke="#D6CBB8" stroke-width="1"></line>
+
+              <!-- Y-axis labels -->
+              <text x="36" y="24" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">104</text>
+              <text x="36" y="74" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">102</text>
+              <text x="36" y="124" text-anchor="end" fill="#1C1917" font-family="Spline Sans Mono, monospace" font-size="11">100</text>
+              <text x="36" y="174" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">98</text>
+              <text x="36" y="214" text-anchor="end" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">96</text>
+
+              <!-- X-axis date labels (bounded to 07 Dec 2026) -->
+              <text x="44" y="232" text-anchor="start" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">07 Nov</text>
+              <text x="236" y="232" text-anchor="middle" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">17 Nov</text>
+              <text x="428" y="232" text-anchor="middle" fill="#57534E" font-family="Spline Sans Mono, monospace" font-size="11">27 Nov</text>
+              <text x="620" y="232" text-anchor="end" fill="#1C1917" font-family="Spline Sans Mono, monospace" font-size="11">07 Dec 2026</text>
+
+              <!-- HDFC Defence (emerald) -->
+              <polyline fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="44,120 92,110 140,98 188,104 236,88 284,75 332,82 380,68 428,60 476,65 524,50 572,44 620,38"></polyline>
+              <!-- HDFC Flexi Cap (chart-blue) -->
+              <polyline fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="44,120 92,116 140,112 188,118 236,108 284,102 332,106 380,96 428,92 476,95 524,88 572,85 620,82"></polyline>
+              <!-- HDFC Short Term (chart-purple) -->
+              <polyline fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="44,120 92,119 140,118 188,118 236,117 284,116 332,115 380,115 428,114 476,113 524,113 572,112 620,111"></polyline>
+              <!-- HDFC Mid Cap (gold) -->
+              <polyline fill="none" stroke="#B45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="44,120 92,126 140,118 188,114 236,122 284,116 332,124 380,118 428,125 476,130 524,122 572,128 620,132"></polyline>
+              <!-- HDFC Small Cap (coral) -->
+              <polyline fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="44,120 92,130 140,136 188,128 236,142 284,148 332,140 380,152 428,158 476,154 524,164 572,168 620,174"></polyline>
+
+              <!-- End-of-series markers on 07 Dec 2026 -->
+              <circle cx="620" cy="38" r="3.5" fill="#15803D"></circle>
+              <circle cx="620" cy="82" r="3.5" fill="#0284C7"></circle>
+              <circle cx="620" cy="111" r="3.5" fill="#7C3AED"></circle>
+              <circle cx="620" cy="132" r="4" fill="#B45309"></circle>
+              <circle cx="620" cy="174" r="3.5" fill="#DC2626"></circle>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Right column: Big-Move Alerts + 30-Day Risk Summary (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Big-Move Alerts -->
+          <article data-component-id="card-alerts" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-gold text-headline-md" aria-hidden="true">notifications_active</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Big-Move Alerts</h2>
+              </div>
+              <span id="alert-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-surface-high border border-outline text-on-surface font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">3 moves ≥ 1.0%</span>
+              </span>
+            </header>
+
+            <ul id="alerts-list" class="flex flex-col gap-gutter-sm" aria-live="polite">
+              <li class="alert-row flex items-center justify-between gap-gutter-sm rounded-md bg-surface-low border border-outline px-gutter-md py-gutter-sm" data-abs-move="1.38">
+                <div class="flex flex-col">
+                  <span class="font-title text-body-md text-on-surface" data-design-text-token="body-md">HDFC Defence</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">07 Dec 2026</span>
+                </div>
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+1.38%</span>
+              </li>
+              <li class="alert-row flex items-center justify-between gap-gutter-sm rounded-md bg-surface-low border border-outline px-gutter-md py-gutter-sm" data-abs-move="1.15">
+                <div class="flex flex-col">
+                  <span class="font-title text-body-md text-on-surface" data-design-text-token="body-md">HDFC Small Cap</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">07 Dec 2026</span>
+                </div>
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">−1.15%</span>
+              </li>
+              <li class="alert-row flex items-center justify-between gap-gutter-sm rounded-md bg-surface-low border border-outline px-gutter-md py-gutter-sm" data-abs-move="1.62">
+                <div class="flex flex-col">
+                  <span class="font-title text-body-md text-on-surface" data-design-text-token="body-md">HDFC Mid Cap</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">02 Dec 2026</span>
+                </div>
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-coral-container text-on-coral-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">−1.62%</span>
+              </li>
+              <li class="alert-row hidden flex items-center justify-between gap-gutter-sm rounded-md bg-surface-low border border-outline px-gutter-md py-gutter-sm" data-abs-move="0.42">
+                <div class="flex flex-col">
+                  <span class="font-title text-body-md text-on-surface" data-design-text-token="body-md">HDFC Flexi Cap</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">07 Dec 2026</span>
+                </div>
+                <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-emerald-container text-on-emerald-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+0.42%</span>
+              </li>
+            </ul>
+            <p id="alerts-empty" class="hidden font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">No daily moves exceed the selected threshold in the current window.</p>
+          </article>
+
+          <!-- 30-Day Risk Summary -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">30-Day Risk Summary</h2>
+              <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">HDFC Mid Cap</span>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+              <div class="rounded-md bg-surface-low border border-outline p-gutter-sm flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Volatility</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.84%</span>
+              </div>
+              <div class="rounded-md bg-surface-low border border-outline p-gutter-sm flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Max Drawdown</span>
+                <span class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−2.74%</span>
+              </div>
+              <div class="rounded-md bg-surface-low border border-outline p-gutter-sm flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Best Day</span>
+                <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+1.45%</span>
+              </div>
+              <div class="rounded-md bg-surface-low border border-outline p-gutter-sm flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Worst Day</span>
+                <span class="font-mono text-mono-md text-coral tabular-nums" data-design-text-token="mono-md">−1.62%</span>
+              </div>
+              <div class="col-span-2 rounded-md bg-surface-low border border-outline p-gutter-sm flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Up / Down / Flat Days</span>
+                <div class="flex items-center gap-gutter-md font-mono text-mono-md tabular-nums">
+                  <span class="text-emerald" data-design-text-token="mono-md">11 Up</span>
+                  <span class="text-coral" data-design-text-token="mono-md">10 Down</span>
+                  <span class="text-on-surface-muted" data-design-text-token="mono-md">1 Flat</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="border-t border-outline bg-surface-low mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">NAVWatch · Exact Historical Mutual Fund NAV Ledger</span>
+        <span class="font-body text-body-sm text-on-surface-container" data-design-text-token="body-sm">Past performance doesn&#39;t guarantee future returns.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Toggle expandable calculation drawer
+      var toggleBtn = document.getElementById('toggle-calc-btn');
+      var drawer = document.getElementById('calculation-drawer');
+      var chevron = document.getElementById('calc-chevron');
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', function () {
+          var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+          drawer.classList.toggle('hidden', isExpanded);
+          if (chevron) {
+            chevron.textContent = isExpanded ? 'expand_more' : 'expand_less';
+          }
+        });
+      }
+
+      // Quick-select fund pills
+      var fundPills = document.querySelectorAll('.fund-pill');
+      var qaInput = document.getElementById('qa-input');
+      fundPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          fundPills.forEach(function (p) {
+            p.setAttribute('aria-pressed', 'false');
+            p.className = 'fund-pill px-gutter-md py-gutter-xs rounded-full bg-surface-low border border-outline text-on-surface-muted font-label text-label-md hover:border-outline-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change';
+          });
+          pill.setAttribute('aria-pressed', 'true');
+          pill.className = 'fund-pill px-gutter-md py-gutter-xs rounded-full bg-gold-container border border-gold/60 text-on-gold-container font-label text-label-md transition-colors duration-state-change ease-state-change';
+          var fundName = pill.textContent.trim();
+          if (qaInput) {
+            qaInput.value = 'How has ' + fundName + ' changed this week?';
+          }
+        });
+      });
+
+      // Alert threshold filter
+      var thresholdSelect = document.getElementById('threshold-select');
+      var alertRows = document.querySelectorAll('.alert-row');
+      var alertCountBadge = document.getElementById('alert-count-badge');
+      var alertsEmpty = document.getElementById('alerts-empty');
+      if (thresholdSelect) {
+        thresholdSelect.addEventListener('change', function () {
+          var threshold = parseFloat(thresholdSelect.value);
+          var visibleCount = 0;
+          alertRows.forEach(function (row) {
+            var absMove = parseFloat(row.getAttribute('data-abs-move') || '0');
+            if (absMove >= threshold) {
+              row.classList.remove('hidden');
+              visibleCount++;
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+          if (alertCountBadge) {
+            alertCountBadge.innerHTML = '<span data-design-text-token="mono-sm">' + visibleCount + ' move' + (visibleCount === 1 ? '' : 's') + ' ≥ ' + threshold.toFixed(1) + '%</span>';
+          }
+          if (alertsEmpty) {
+            alertsEmpty.classList.toggle('hidden', visibleCount > 0);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

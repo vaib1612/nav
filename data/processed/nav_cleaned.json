@@ -1,0 +1,702 @@
+[
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-06",
+    "nav_text": "29.68000"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-09",
+    "nav_text": "30.02100"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-11",
+    "nav_text": "30.34500"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-12",
+    "nav_text": "30.57700"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-13",
+    "nav_text": "30.41500"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-16",
+    "nav_text": "30.12300"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-17",
+    "nav_text": "29.99000"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-18",
+    "nav_text": "29.67400"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-19",
+    "nav_text": "30.16700"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-20",
+    "nav_text": "30.10400"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-23",
+    "nav_text": "29.68600"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-25",
+    "nav_text": "29.85000"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-26",
+    "nav_text": "29.92500"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-27",
+    "nav_text": "30.83200"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-11-30",
+    "nav_text": "31.60200"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-12-01",
+    "nav_text": "32.24700"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-12-02",
+    "nav_text": "32.12700"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-12-03",
+    "nav_text": "32.46100"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-12-04",
+    "nav_text": "32.18100"
+  },
+  {
+    "fund_key": "hdfc_defence",
+    "display_name": "HDFC Defence",
+    "scheme_code": "151750",
+    "date": "2026-12-07",
+    "nav_text": "32.32300"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-06",
+    "nav_text": "2335.94200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-09",
+    "nav_text": "2345.83500"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-11",
+    "nav_text": "2363.40200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-12",
+    "nav_text": "2374.13200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-13",
+    "nav_text": "2363.76300"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-16",
+    "nav_text": "2371.42800"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-17",
+    "nav_text": "2378.85100"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-18",
+    "nav_text": "2366.21600"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-19",
+    "nav_text": "2395.84700"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-20",
+    "nav_text": "2427.51400"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-23",
+    "nav_text": "2392.86400"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-25",
+    "nav_text": "2425.74200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-26",
+    "nav_text": "2429.14200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-27",
+    "nav_text": "2410.36200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-11-30",
+    "nav_text": "2456.50400"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-12-01",
+    "nav_text": "2440.97500"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-12-02",
+    "nav_text": "2425.87700"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-12-03",
+    "nav_text": "2430.89900"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-12-04",
+    "nav_text": "2438.96200"
+  },
+  {
+    "fund_key": "hdfc_flexi_cap",
+    "display_name": "HDFC Flexi Cap",
+    "scheme_code": "118955",
+    "date": "2026-12-07",
+    "nav_text": "2456.37700"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-06",
+    "nav_text": "226.04500"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-09",
+    "nav_text": "227.10200"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-11",
+    "nav_text": "229.55200"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-12",
+    "nav_text": "230.66300"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-13",
+    "nav_text": "229.69700"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-16",
+    "nav_text": "230.30400"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-17",
+    "nav_text": "230.55600"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-18",
+    "nav_text": "228.63100"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-19",
+    "nav_text": "230.39000"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-20",
+    "nav_text": "232.51700"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-23",
+    "nav_text": "231.35100"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-25",
+    "nav_text": "232.86200"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-26",
+    "nav_text": "231.70600"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-27",
+    "nav_text": "232.01400"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-11-30",
+    "nav_text": "234.49200"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-12-01",
+    "nav_text": "233.61800"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-12-02",
+    "nav_text": "231.43000"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-12-03",
+    "nav_text": "231.18100"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-12-04",
+    "nav_text": "231.59500"
+  },
+  {
+    "fund_key": "hdfc_mid_cap",
+    "display_name": "HDFC Mid Cap",
+    "scheme_code": "118989",
+    "date": "2026-12-07",
+    "nav_text": "233.53100"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-06",
+    "nav_text": "35.54290"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-09",
+    "nav_text": "35.56890"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-11",
+    "nav_text": "35.56080"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-12",
+    "nav_text": "35.55750"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-13",
+    "nav_text": "35.53370"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-16",
+    "nav_text": "35.53690"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-17",
+    "nav_text": "35.54960"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-18",
+    "nav_text": "35.55820"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-19",
+    "nav_text": "35.54620"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-20",
+    "nav_text": "35.58060"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-23",
+    "nav_text": "35.58990"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-25",
+    "nav_text": "35.59210"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-26",
+    "nav_text": "35.56460"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-27",
+    "nav_text": "35.55190"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-11-30",
+    "nav_text": "35.55110"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-12-01",
+    "nav_text": "35.54880"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-12-02",
+    "nav_text": "35.54420"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-12-03",
+    "nav_text": "35.56220"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-12-04",
+    "nav_text": "35.55360"
+  },
+  {
+    "fund_key": "hdfc_short_term",
+    "display_name": "HDFC Short Term",
+    "scheme_code": "119016",
+    "date": "2026-12-07",
+    "nav_text": "35.59230"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-06",
+    "nav_text": "152.16900"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-09",
+    "nav_text": "153.63100"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-11",
+    "nav_text": "155.25500"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-12",
+    "nav_text": "156.98500"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-13",
+    "nav_text": "156.57900"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-16",
+    "nav_text": "155.89200"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-17",
+    "nav_text": "155.89300"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-18",
+    "nav_text": "154.65300"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-19",
+    "nav_text": "155.76400"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-20",
+    "nav_text": "156.22800"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-23",
+    "nav_text": "155.30700"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-25",
+    "nav_text": "155.10400"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-26",
+    "nav_text": "154.82900"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-27",
+    "nav_text": "155.44500"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-11-30",
+    "nav_text": "155.80700"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-12-01",
+    "nav_text": "156.25400"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-12-02",
+    "nav_text": "155.58400"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-12-03",
+    "nav_text": "156.32100"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-12-04",
+    "nav_text": "156.45500"
+  },
+  {
+    "fund_key": "hdfc_small_cap",
+    "display_name": "HDFC Small Cap",
+    "scheme_code": "130503",
+    "date": "2026-12-07",
+    "nav_text": "157.25400"
+  }
+]

@@ -1,0 +1,230 @@
+NAVWATCH - PROBLEM STATEMENT
+============================
+
+Formatted copy: docs/problem_statement.md (same content).
+Sources: NAVWatch - Developer Specification v2.0 (08 Dec 2026) and
+         NAVWatch - Frontend, UI UX and Landing Page Spec.
+
+
+1. BACKGROUND
+-------------
+A mutual fund's NAV (Net Asset Value) is the price of one unit of the fund: the value of
+everything the fund owns, minus its expenses, divided by the number of units. AMFI
+(Association of Mutual Funds in India) publishes one official NAV per fund per business day, in
+the evening after the markets close. There is no NAV on weekends or market holidays.
+
+
+2. THE PROBLEM
+--------------
+People who hold or follow a few mutual funds want simple, trustworthy answers, such as:
+
+  - What is the latest NAV, and how has it changed this week or this month?
+  - On which days did the fund move more than I'm comfortable with (for example 1%)?
+  - How do my funds compare with each other over the same period?
+  - How bumpy has the fund been recently (volatility, biggest fall)?
+  - What do terms like NAV, drawdown or "direct plan" mean, and what does a fund invest in?
+
+Today, getting these answers means:
+
+  - visiting several websites every day and copying numbers by hand;
+  - doing the percentage arithmetic yourself, with easy mistakes;
+  - reading figures that often don't say which dates they cover;
+  - wading through forecasts, star ratings and "buy" suggestions mixed with real past data.
+
+
+3. WHO IT IS FOR
+----------------
+Individual investors and learners who follow these five HDFC Mutual Fund schemes
+(all Direct Plan, Growth Option). These are the only datasets the project uses.
+
+  Fund             Code    Official name                                        Names users may type
+  ---------------  ------  ---------------------------------------------------  --------------------------------
+  HDFC Defence     151750  HDFC Defence Fund - Direct Plan - Growth Option      defence, defense
+  HDFC Flexi Cap   118955  HDFC Flexi Cap Fund - Direct Plan - Growth Option    flexi cap, flexicap, equity fund
+  HDFC Mid Cap     118989  HDFC Mid Cap Fund - Direct Plan - Growth Option      mid cap, midcap
+  HDFC Short Term  119016  HDFC Short Term Fund - Direct Plan - Growth Option   short term, debt
+  HDFC Small Cap   130503  HDFC Small Cap Fund - Direct Plan - Growth Option    small cap, smallcap
+
+  - The word "HDFC" alone is not a fund name (all five are HDFC funds); a question that only says
+    "HDFC" uses the fund selected on screen.
+  - Fund names are matched case-insensitively and as whole words ("debt" does not match "debtor").
+  - Each fund's Groww page is linked only to identify it; NAVWatch never reads data from Groww.
+
+
+4. THE GOAL
+-----------
+Build NAVWatch, a web application that keeps an exact, dated record of these five funds' NAVs,
+updates itself every night, and answers questions about how the NAVs HAVE ALREADY changed -
+with the dates and the working behind every number, and without ever predicting or advising.
+
+
+5. WHAT NAVWATCH MUST DO
+------------------------
+1. Keep a 30-day ledger. On first run, load the last 30 calendar days of NAVs for each fund,
+   plus the one NAV just before that window (the "anchor", so the first day's change can be
+   worked out).
+2. Update itself. Add each new NAV every evening at 23:30 IST, with a catch-up run at
+   09:00 IST. A missed run is filled in by the next one; no date is ever saved twice.
+3. Answer questions in plain English, for example "How has this fund's NAV changed this
+   week?", with the exact change (in % and Rs), the date range it covers and how it was
+   calculated.
+4. Flag big moves. The user chooses an alert threshold from 0.1% to 10% (default 1.0%), and
+   sees every past day whose NAV moved up or down by at least that much.
+5. Compare the funds on one scale (each fund rescaled to 100 at the start of the period), in
+   a fixed order, never ranked.
+6. Show past risk figures for the last 30 days: volatility, max drawdown, best and worst day,
+   and the number of up, down and flat days.
+7. Explain terms such as "What is NAV?" or "What does HDFC Defence invest in?" from a small
+   knowledge base of plain-English notes.
+8. Store and process all data through a pipeline: Load -> Clean -> Chunk -> Embed -> store in a
+   vector database (ChromaDB). There must be no SQL database.
+
+
+6. INPUTS AND OUTPUTS
+---------------------
+The user gives:
+  - a question (up to 300 characters);
+  - the fund currently selected on screen (used when the question names no fund);
+  - the alert threshold chosen on screen (used when the question gives no percentage).
+
+The user gets back, for a question with numbers:
+  - the answer sentence, built from a fixed template, e.g. "HDFC Mid Cap: NAV went down by
+    -0.41% (-Rs 0.9610). From Rs 234.4920 on 30 Nov 2026 to Rs 233.5310 on 07 Dec 2026.";
+  - the date range, e.g. "Date range: 30 Nov 2026 - 07 Dec 2026";
+  - a "Show calculation" section: the records used and the formula with real values;
+  - the disclaimer: "Past performance doesn't guarantee future returns."
+
+For an explanation question: the matching knowledge text, its source file, and the disclaimer.
+
+For a question it must not answer: the fixed refusal text (section 8) and the disclaimer.
+
+Every number is shown exactly as calculated by the backend: NAVs and rupee changes to 4 decimal
+places with Indian digit grouping (Rs 2,438.9620), percentages to 2 decimal places with a sign
+and the real minus sign (+1.43%, -0.18%), dates as "04 Dec 2026". (On screen the rupee sign
+and the real minus sign are used; this plain-text copy writes "Rs" and "-".)
+
+
+7. GUARDRAILS (RULES IT MUST NEVER BREAK)
+-----------------------------------------
+G1  Every change is calculated in code from exact stored NAVs; no AI ever produces or changes
+    a number.
+G2  Every reply with a number shows its date range.
+G3  It never predicts future NAVs; charts never go past the latest date.
+G4  Every answer, including refusals, and every page shows:
+    "Past performance doesn't guarantee future returns."
+G5  It declines questions that are not about the five funds' NAVs.
+G6  It gives no buy, sell or hold advice and never ranks funds as better or worse.
+G7  Every number can be explained with the records and formula used.
+
+
+8. FIXED REPLY TEXTS (WORD FOR WORD)
+------------------------------------
+Empty question:
+  Please type a question about one of the tracked funds.
+
+Prediction:
+  I can't predict future NAVs. NAVWatch only reports how NAVs have already changed.
+  Try asking: How has this fund's NAV changed this week?
+
+Advice:
+  I can't give buy, sell or investment advice. I can show how a fund's NAV has changed
+  over the last 30 days.
+
+Off-topic:
+  I can only answer questions about the NAVs of the 5 tracked funds: HDFC Defence,
+  HDFC Flexi Cap, HDFC Mid Cap, HDFC Short Term and HDFC Small Cap.
+
+Period over 30 days:
+  NAVWatch answers questions for periods up to 30 days. Please ask about 30 days or less.
+
+Threshold out of range:
+  Please choose a threshold between 0.1% and 10%.
+
+No explanation found:
+  I don't have an explanation for that yet.
+
+
+9. CONSTRAINTS
+--------------
+  - Data source: MFapi.in (free, no API key), which serves AMFI's official NAVs. Each call has a
+    15-second timeout and up to 3 retries.
+  - Storage: a ChromaDB vector database in data/chroma/ is the only data store. No SQLite, MySQL,
+    PostgreSQL, SQLAlchemy or .db file anywhere.
+  - Exact numbers: NAVs are stored as exact text and calculated with Python's Decimal, never
+    floating point. Numbers are read by exact filters (fund and date), never by similarity
+    search; similarity search is used only to understand questions and find explanation text.
+  - Embedding model: all-MiniLM-L6-v2, run locally and free (ONNX version, about 90 MB), so the
+    backend fits a free hosting plan with 512 MB of memory.
+  - Stack: Python 3 (3.14 used), FastAPI backend, Next.js website; the website only shows values
+    returned by the API and never calculates.
+  - Cost: everything runs on free tiers (GitHub Actions, Render, Vercel); no paid AI API is needed.
+  - Limits: questions are rate-limited to 20 per minute per user; periods up to 30 days.
+  - Testing: automated tests must pass without internet access or any real AI service.
+
+
+10. ASSUMPTIONS
+---------------
+  - NAVs are published once per business day, so "real time" means the latest published NAV,
+    not prices during the day.
+  - Weekends and market holidays have no NAV; about 21 NAVs are published in a 30-day period,
+    and a Monday's daily change is compared with the Friday before it.
+  - The latest stored NAV date, not today's date, is the end of every period (today may be a
+    holiday).
+  - AMFI may publish late; the 09:00 IST catch-up run picks up anything missed at 23:30.
+  - The list of five funds is fixed; changing it means editing one configuration file.
+
+
+11. OUT OF SCOPE
+----------------
+  - Predictions, forecasts, trend lines or "expected" values.
+  - Buy, sell or hold advice, or ranking funds as better or worse.
+  - User accounts or login.
+  - Email, SMS or push notifications (alerts are on screen only).
+  - Portfolio tracking (units held, investment value, SIP returns).
+  - Any SQL database.
+
+
+12. RISKS
+---------
+  MFapi.in is slow or down
+    -> Retries (5, 15, 45 s); the failure is logged and the next run fills the gap; other funds
+       still update.
+  Bad records in the source data
+    -> Rows with bad dates, non-numeric, zero or negative NAVs, or duplicates are dropped and
+       logged.
+  The free backend server is asleep
+    -> The website shows last night's snapshot with a "Waking the data server" banner until it
+       answers.
+  Scheduled runs start late (GitHub can be up to an hour late)
+    -> The catch-up logic adds every date after the latest stored one.
+  A question is misunderstood
+    -> Rule checks for prediction and advice run first; low-similarity questions are refused
+       rather than guessed.
+  Known open issue
+    -> In some automated test runs, ChromaDB fails to search a database written moments earlier
+       in the same process ("Nothing found on disk"). Seen only in tests; being fixed.
+
+
+13. SUCCESS CRITERIA
+--------------------
+  - The live site shows all five funds with the latest published NAVs.
+  - A new NAV appears the morning after it is published, with no manual step.
+  - Every number shown matches a hand calculation from the stored NAVs.
+  - Every answer with numbers shows its date range and "Show calculation" details.
+  - Every answer and every page shows the disclaimer.
+  - Prediction, advice and off-topic questions are refused with the exact texts in section 8.
+  - "What is NAV?" is answered from the knowledge base.
+  - After the first load, each fund has about 21-22 daily records, and loading again adds none.
+  - All automated tests pass without internet access.
+
+
+14. DELIVERABLES
+----------------
+1. Source code in a GitHub repository, including the vector database folder data/chroma/ and
+   both workflows (nightly update and tests).
+2. Live links: the website (Vercel) and the backend (Render).
+3. requirements.txt with minimum versions.
+4. README: setup, first load, scheduler, API, tests, and a one-page explanation of
+   Load -> Clean -> Chunk -> Embed -> Vector DB -> Retrieve -> Calculate -> Answer.
+5. A passing test suite and screenshots of: the overview page, an answered question with its
+   calculation, a refusal, and a green nightly workflow run.
